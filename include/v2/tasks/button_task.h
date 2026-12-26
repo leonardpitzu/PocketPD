@@ -27,8 +27,6 @@ namespace pocketpd {
             ButtonId id;
             tempo::ButtonInput* input;
             ButtonGestureDetector detector;
-
-            DetectorRef() = delete;
         };
         
         std::array<DetectorRef, 3> m_detector_refs;
@@ -137,7 +135,7 @@ namespace pocketpd {
                 }
 
                 const uint32_t duration = ref.detector.duration(now_ms);
-                const char* msg = "button={} gesture={} hold_duration={}";
+                constexpr const char* msg = "button={} gesture={} hold_duration={}";
                 log.debug(msg, to_string(ref.id), to_string(gesture.value()), duration);
                 publish(ButtonEvent{published_id(ref.id), gesture.value()});
             }
