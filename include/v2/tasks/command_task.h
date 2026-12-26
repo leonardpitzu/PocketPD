@@ -47,7 +47,7 @@ namespace pocketpd {
         void echo_buffer() {
             terminate();
             log.debug("rx={} bytes", m_len);
-            log.info(m_buffer.data());
+            log.info("{}", m_buffer.data());
             m_len = 0;
             terminate();
         }

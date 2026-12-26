@@ -265,7 +265,7 @@ namespace pocketpd {
                 }
                 m_mode = pps;
 
-                const auto msg = "Entered PPS profile pdo_index={} target_mv={} target_ma={}";
+                constexpr const char* msg = "Entered PPS profile pdo_index={} target_mv={} target_ma={}";
                 log.info(msg, m_active_pdo_index, pps.target_mv, pps.target_ma);
             }
 

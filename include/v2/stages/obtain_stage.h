@@ -79,7 +79,7 @@ namespace pocketpd {
         void dump_pdo_list() {
             std::array<char, 1024> buffer{};
             ap33772::format_pdo(m_pd_sink, buffer.data(), buffer.size());
-            log.info(buffer.data());
+            log.info("{}", buffer.data());
         }
 
     public:
